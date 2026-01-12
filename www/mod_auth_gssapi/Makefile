@@ -1,6 +1,7 @@
 PORTNAME=	mod_auth_gssapi
 PORTVERSION=	1.6.5
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	www
 PKGNAMEPREFIX=	${APACHE_PKGNAMEPREFIX}
 
@@ -11,7 +12,7 @@ WWW=		https://github.com/gssapi/mod_auth_gssapi
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		autoreconf apache bison gssapi:mit,flags libtool ssl
+USES=		autoreconf apache bison libtool ssl
 USES+=		pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	gssapi
@@ -19,6 +20,13 @@ GNU_CONFIGURE=	yes
 CONFIGURE_ARGS+=	KRB5_CONFIG=${KRB5CONFIG}
 CONFIGURE_ARGS+=	OPENSSL_CFLAGS=-I${OPENSSLINC}
 CONFIGURE_ARGS+=	OPENSSL_LIBS=-lcrypto
+
+OPTIONS_DEFAULT=	GSSAPI_MIT
+OPTIONS_SINGLE=	GSSAPI
+OPTIONS_SINGLE_GSSAPI=	GSSAPI_BASE GSSAPI_MIT
+
+GSSAPI_BASE_USES=	gssapi:flags
+GSSAPI_MIT_USES=	gssapi:mit,flags
 
 PLIST_FILES=	@sample\ ${APACHEETCDIR}/modules.d/${APMOD_FILE} \
 		${APACHEMODDIR}/mod_auth_gssapi.so

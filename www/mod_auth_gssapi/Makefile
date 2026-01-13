@@ -12,8 +12,7 @@ WWW=		https://github.com/gssapi/mod_auth_gssapi
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		autoreconf apache bison libtool ssl
-USES+=		pkgconfig
+USES=		autoreconf apache bison libtool pkgconfig ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	gssapi
 GNU_CONFIGURE=	yes
@@ -27,6 +26,12 @@ OPTIONS_SINGLE_GSSAPI=	GSSAPI_BASE GSSAPI_MIT
 
 GSSAPI_BASE_USES=	gssapi:flags
 GSSAPI_MIT_USES=	gssapi:mit,flags
+
+.include <bsd.port.options.mk>
+
+.if ${PORT_OPTIONS:MGSSAPI_BASE} && ${OPSYS} == FreeBSD && ${OSVERSION} < 1500054
+IGNORE=		Needs MIT Kerberos in base for GSSAPI_BASE
+.endif
 
 PLIST_FILES=	@sample\ ${APACHEETCDIR}/modules.d/${APMOD_FILE} \
 		${APACHEMODDIR}/mod_auth_gssapi.so
